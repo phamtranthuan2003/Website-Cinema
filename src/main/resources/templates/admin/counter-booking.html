@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bán Vé Tại Quầy – ThuanCinema Admin</title>
+<link rel='icon' type='image/png' href='/favicon.png'>
+<link rel="stylesheet" href="/css/cinema.css">
+<style>
+:root{--sidebar-w:260px}
+body{background:#0a0a0c;display:flex;min-height:100vh}
+.admin-sidebar{width:var(--sidebar-w);background:#111;border-right:1px solid #222;display:flex;flex-direction:column;position:fixed;height:100vh;z-index:100}
+.admin-logo{padding:24px;border-bottom:1px solid #222;text-align:center}
+.admin-nav{flex:1;padding:20px 0}
+.admin-nav-link{display:flex;align-items:center;gap:12px;padding:14px 24px;color:#888;text-decoration:none;transition:.2s;font-size:14px;font-weight:500}
+.admin-nav-link:hover,.admin-nav-link.active{background:rgba(244,185,66,.1);color:var(--gold);border-right:3px solid var(--gold)}
+.admin-content{flex:1;margin-left:var(--sidebar-w);padding:30px}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.admin-header h1{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px}
+.booking-grid{display:grid;grid-template-columns:1fr 350px;gap:24px}
+.pos-card{background:#18181b;border:1px solid #222;border-radius:12px;padding:24px}
+.seat-map-mini{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:20px 0}
+.s-mini{aspect-ratio:1;background:#222;border-radius:4px;cursor:pointer;font-size:8px;display:flex;align-items:center;justify-content:center;color:#666}
+.s-mini.selected{background:var(--gold);color:#000}
+.s-mini.booked{background:#333;cursor:not-allowed}
+.form-control{width:100%;background:#111;border:1px solid #333;border-radius:8px;padding:12px;color:#fff;margin-bottom:16px}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:12px;font-size:14px}
+.payment-methods-pos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.p-method{border:1px solid #333;border-radius:8px;padding:15px;text-align:center;cursor:pointer;transition:.2s}
+.p-method.active{border-color:var(--gold);background:rgba(244,185,66,.05)}
+</style>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: admin-sidebar(activePage='counter')}"></div>
+
+<div class="admin-content">
+  <div th:replace="~{fragments/layout :: admin-header(title='Bán Vé', subtitle='Tại Quầy')}"></div>
+
+  <div class="booking-grid">
+    <div class="pos-card">
+      <h3 style="font-family:'Bebas Neue',sans-serif;margin-bottom:20px">1. Chọn Suất Chiếu & Ghế</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+        <select class="form-control"><option>-- Chọn Phim --</option><option selected>Avengers: Secret Wars</option></select>
+        <select class="form-control"><option>-- Chọn Suất --</option><option selected>19:00 - Phòng 1 (IMAX)</option></select>
+      </div>
+      
+      <div style="text-align:center;background:#111;padding:10px;border-radius:4px;font-size:12px;color:#666;margin-top:10px">MÀN HÌNH</div>
+      <div class="seat-map-mini" id="posMap">
+        <!-- JS generated seats -->
+      </div>
+    </div>
+
+    <div class="pos-card">
+      <h3 style="font-family:'Bebas Neue',sans-serif;margin-bottom:20px">2. Thanh Toán</h3>
+      <div class="summary-row"><span>Tạm tính (2 ghế)</span><span id="posSub">270.000đ</span></div>
+      <div class="summary-row"><span>Giảm giá</span><span>0đ</span></div>
+      <div class="summary-row" style="font-size:20px;font-weight:700;color:var(--gold);border-top:1px solid #222;padding-top:12px"><span>TỔNG TIỀN</span><span id="posTotal">270.000đ</span></div>
+      
+      <div style="margin:24px 0">
+        <label style="font-size:12px;color:#666;display:block;margin-bottom:10px">PHƯƠNG THỨC THANH TOÁN</label>
+        <div class="payment-methods-pos">
+          <div class="p-method active">💵 TIỀN MẶT</div>
+          <div class="p-method">💳 THẺ / VÍ</div>
+        </div>
+      </div>
+      
+      <button class="btn-red" style="width:100%;padding:16px;font-size:16px" onclick="confirmPOS()">XÁC NHẬN & IN VÉ</button>
+      <button class="btn-ghost" style="width:100%;margin-top:12px" onclick="location.reload()">HỦY LỆNH</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const map = document.getElementById('posMap');
+for(let i=1; i<=80; i++) {
+  const s = document.createElement('div');
+  s.className = 's-mini' + (i%7==0 ? ' booked' : '');
+  s.innerText = i;
+  if(!s.classList.contains('booked')) {
+    s.onclick = () => s.classList.toggle('selected');
+  }
+  map.appendChild(s);
+}
+function confirmPOS() { alert('✅ Đã xuất vé thành công!'); location.reload(); }
+</script>
+</body>
+</html>

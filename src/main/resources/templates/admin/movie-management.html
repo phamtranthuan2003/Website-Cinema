@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản Lý Phim – ThuanCinema</title>
+<link rel='icon' type='image/png' href='/favicon.png'>
+<link rel="stylesheet" href="/css/cinema.css">
+<style>
+:root{--sidebar-w:260px}
+body{background:#0a0a0c;display:flex;min-height:100vh}
+.admin-sidebar{width:var(--sidebar-w);background:#111;border-right:1px solid #222;display:flex;flex-direction:column;position:fixed;height:100vh;z-index:100}
+.admin-logo{padding:24px;border-bottom:1px solid #222;text-align:center}
+.admin-nav{flex:1;padding:20px 0}
+.admin-nav-link{display:flex;align-items:center;gap:12px;padding:14px 24px;color:#888;text-decoration:none;transition:.2s;font-size:14px;font-weight:500}
+.admin-nav-link:hover,.admin-nav-link.active{background:rgba(244,185,66,.1);color:var(--gold);border-right:3px solid var(--gold)}
+.admin-content{flex:1;margin-left:var(--sidebar-w);padding:30px}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.admin-header h1{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px}
+.admin-card{background:#18181b;border:1px solid #222;border-radius:12px;padding:24px}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{text-align:left;font-size:12px;color:#666;text-transform:uppercase;padding:12px;border-bottom:1px solid #222}
+.admin-table td{padding:14px 12px;font-size:13px;border-bottom:1px solid #111}
+.btn-action{padding:6px;border-radius:6px;border:1px solid #333;background:transparent;color:#888;cursor:pointer;transition:.2s;font-size:14px}
+.btn-action:hover{border-color:var(--gold);color:var(--gold)}
+.btn-delete:hover{border-color:var(--red);color:var(--red)}
+.movie-thumb{width:40px;height:56px;background:#333;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px}
+/* Modal Styles */
+.modal-admin{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:1000}
+.modal-admin-content{background:#18181b;border:1px solid #333;width:100%;max-width:600px;border-radius:16px;padding:30px;max-height:90vh;overflow-y:auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:12px;color:#888;margin-bottom:8px;text-transform:uppercase}
+.form-control{width:100%;background:#111;border:1px solid #333;border-radius:8px;padding:12px;color:#fff;font-family:'Inter',sans-serif;outline:none}
+.form-control:focus{border-color:var(--gold)}
+</style>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: admin-sidebar(activePage='movies')}"></div>
+
+<div class="admin-content">
+  <div class="admin-header">
+    <div th:replace="~{fragments/layout :: admin-header(title='Quản Lý', subtitle='Phim')}"></div>
+    <button class="btn-gold" onclick="openModal()">+ Thêm Phim Mới</button>
+  </div>
+
+  <div class="admin-card">
+    <div style="display:flex;justify-content:space-between;margin-bottom:20px">
+      <div style="position:relative;width:300px"><span style="position:absolute;left:12px;top:12px;color:#666">🔍</span><input type="text" placeholder="Tìm phim..." style="width:100%;background:#111;border:1px solid #333;border-radius:8px;padding:10px 10px 10px 36px;color:#fff;font-size:13px"></div>
+      <select class="form-control" style="width:150px;padding:8px">
+        <option>Tất cả trạng thái</option>
+        <option>Đang chiếu</option>
+        <option>Sắp chiếu</option>
+      </select>
+    </div>
+
+    <table class="admin-table">
+      <thead><tr><th>Phim</th><th>Thể Loại</th><th>Thời Lượng</th><th>Trạng Thái</th><th>Ngày Khởi Chiếu</th><th>Thao Tác</th></tr></thead>
+      <tbody>
+        <tr><td><div style="display:flex;align-items:center;gap:12px"><div class="movie-thumb">🦸</div><div><div style="font-weight:600">Avengers: Secret Wars</div><div style="font-size:11px;color:#666">ID: #M-101</div></div></div></td><td>Hành động</td><td>168 phút</td><td><span class="badge-status badge-success">Đang chiếu</span></td><td>05/05/2026</td><td><button class="btn-action">✏️</button> <button class="btn-action btn-delete">🗑️</button></td></tr>
+        <tr><td><div style="display:flex;align-items:center;gap:12px"><div class="movie-thumb">🕷</div><div><div style="font-weight:600">Spider-Man: Beyond</div><div style="font-size:11px;color:#666">ID: #M-102</div></div></div></td><td>Hành động</td><td>130 phút</td><td><span class="badge-status badge-success">Đang chiếu</span></td><td>01/05/2026</td><td><button class="btn-action">✏️</button> <button class="btn-action btn-delete">🗑️</button></td></tr>
+        <tr><td><div style="display:flex;align-items:center;gap:12px"><div class="movie-thumb">🌌</div><div><div style="font-weight:600">Dune: Part Three</div><div style="font-size:11px;color:#666">ID: #M-103</div></div></div></td><td>Sử thi</td><td>160 phút</td><td><span class="badge-status badge-warning">Sắp chiếu</span></td><td>08/05/2026</td><td><button class="btn-action">✏️</button> <button class="btn-action btn-delete">🗑️</button></td></tr>
+        <tr><td><div style="display:flex;align-items:center;gap:12px"><div class="movie-thumb">🧟</div><div><div style="font-weight:600">Resident Evil: Rebirth</div><div style="font-size:11px;color:#666">ID: #M-104</div></div></div></td><td>Kinh dị</td><td>110 phút</td><td><span class="badge-status badge-success">Đang chiếu</span></td><td>25/04/2026</td><td><button class="btn-action">✏️</button> <button class="btn-action btn-delete">🗑️</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Thêm Phim -->
+<div id="movieModal" class="modal-admin">
+  <div class="modal-admin-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><h2 style="font-family:'Bebas Neue',sans-serif;font-size:24px">THÊM PHIM MỚI</h2><button onclick="closeModal()" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer">&times;</button></div>
+    <form>
+      <div class="form-group"><label>Tên phim</label><input type="text" class="form-control" placeholder="Nhập tên phim..."></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Thể loại</label><select class="form-control"><option>Hành động</option><option>Viễn tưởng</option><option>Kinh dị</option><option>Hoạt hình</option></select></div>
+        <div class="form-group"><label>Thời lượng (phút)</label><input type="number" class="form-control" placeholder="Ví dụ: 120"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Ngày khởi chiếu</label><input type="date" class="form-control"></div>
+        <div class="form-group"><label>Giới hạn độ tuổi</label><select class="form-control"><option>P - Mọi lứa tuổi</option><option>K - Dưới 13 tuổi</option><option>T13 - 13+</option><option>T16 - 16+</option><option>T18 - 18+</option></select></div>
+      </div>
+      <div class="form-group"><label>Mô tả phim</label><textarea class="form-control" style="height:100px" placeholder="Nhập nội dung tóm tắt..."></textarea></div>
+      <div class="form-group"><label>Poster URL / Emoji</label><input type="text" class="form-control" placeholder="Ví dụ: 🦸 hoặc URL ảnh"></div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px"><button type="button" class="btn-ghost" onclick="closeModal()">Hủy</button><button type="button" class="btn-red" onclick="alert('Đã lưu phim mới!')">Lưu Phim</button></div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openModal(){document.getElementById('movieModal').style.display='flex'}
+function closeModal(){document.getElementById('movieModal').style.display='none'}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<div class="login-modal" id="loginModal" xmlns:th="http://www.thymeleaf.org">
+  <div class="login-card">
+    <div class="login-header">
+      <button class="login-close" onclick="closeLoginModal()">✕</button>
+      <div class="login-header-icon">🎬</div>
+      <h3>CINEMAX</h3>
+      <p>Đăng nhập để đặt vé và nhận ưu đãi</p>
+    </div>
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="switchLoginTab(this,'login-form')">Đăng nhập</button>
+      <button class="login-tab" onclick="switchLoginTab(this,'register-form')">Đăng ký</button>
+    </div>
+    <div class="login-body">
+      <!-- ĐĂNG NHẬP -->
+      <div class="login-form-section active" id="login-form">
+        <div class="social-btns">
+          <button class="social-btn" onclick="socialLogin('Google')">🌐 Google</button>
+          <button class="social-btn" onclick="socialLogin('Facebook')">📘 Facebook</button>
+        </div>
+        <div class="divider">hoặc đăng nhập bằng email</div>
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-icon-wrap">
+            <span class="iicon">📧</span>
+            <input type="email" id="loginEmail" placeholder="ten@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <div class="input-icon-wrap">
+            <span class="iicon">🔒</span>
+            <input type="password" id="loginPass" placeholder="••••••••" oninput="checkPassStrength(this,'login')">
+          </div>
+        </div>
+        <a class="forgot-link" onclick="openModal('forgotModal')">Quên mật khẩu?</a>
+        <button class="login-cta" onclick="doLogin()">Đăng nhập</button>
+        <div class="login-switch">Chưa có tài khoản? <a onclick="switchLoginTabById('register-form')">Đăng ký ngay</a></div>
+      </div>
+
+      <!-- ĐĂNG KÝ -->
+      <div class="login-form-section" id="register-form">
+        <div class="form-group">
+          <label>Họ và tên</label>
+          <div class="input-icon-wrap">
+            <span class="iicon">👤</span>
+            <input type="text" id="regName" placeholder="Nguyễn Văn A">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-icon-wrap">
+            <span class="iicon">📧</span>
+            <input type="email" id="regEmail" placeholder="ten@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại</label>
+          <div class="input-icon-wrap">
+            <span class="iicon">📱</span>
+            <input type="tel" id="regPhone" placeholder="0901 234 567">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <div class="input-icon-wrap">
+            <span class="iicon">🔒</span>
+            <input type="password" id="regPass" placeholder="Tối thiểu 8 ký tự" oninput="checkPassStrength(this,'reg')">
+          </div>
+          <div class="strength-meter" id="regStrength">
+            <div class="strength-bar" id="sb1"></div>
+            <div class="strength-bar" id="sb2"></div>
+            <div class="strength-bar" id="sb3"></div>
+          </div>
+        </div>
+        <button class="login-cta" onclick="doRegister()">Tạo tài khoản</button>
+        <div class="login-switch">Đã có tài khoản? <a onclick="switchLoginTabById('login-form')">Đăng nhập</a></div>
+        <div class="terms-note">Bằng cách đăng ký, bạn đồng ý với <a href="#">Điều khoản dịch vụ</a> và <a href="#">Chính sách bảo mật</a> của CineMax.</div>
+      </div>
+    </div>
+  </div>
+</div>

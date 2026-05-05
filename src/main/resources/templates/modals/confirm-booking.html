@@ -1,0 +1,32 @@
+<div class="modal-bg" id="confirmModal" xmlns:th="http://www.thymeleaf.org">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('confirmModal')">✕</button>
+    <h3>Xác nhận đặt vé</h3>
+    <div id="confirmDetails" style="background:var(--surface2);border-radius:10px;padding:14px;margin-bottom:14px;font-size:13px;line-height:1.9;border:1px solid var(--border)"></div>
+    <div class="form-group"><label>Họ và tên</label><input type="text" id="custName" placeholder="Nguyễn Văn A"></div>
+    <div class="form-group"><label>Số điện thoại</label><input type="tel" id="custPhone" placeholder="0901 234 567"></div>
+    <div class="form-group"><label>Mã giảm giá</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="promoCodeInput" placeholder="CINE2025..." style="flex:1">
+        <button class="btn-outline" style="flex:none;padding:10px 14px" onclick="applyPromo()">Áp dụng</button>
+      </div>
+      <div id="promoMsg" style="font-size:11px;margin-top:5px;color:var(--text3)"></div>
+    </div>
+    <div class="form-group"><label>Phương thức thanh toán</label>
+      <select id="payMethod">
+        <option>💳 Thẻ ngân hàng</option>
+        <option>📱 Ví MoMo</option>
+        <option>🔵 ZaloPay</option>
+        <option>💵 Tiền mặt tại quầy</option>
+      </select>
+    </div>
+    <div style="font-size:13px;display:flex;justify-content:space-between;margin-top:6px">
+      <span style="color:var(--text2)">Tổng thanh toán:</span>
+      <span id="finalTotal" style="color:var(--gold);font-weight:700;font-size:16px">—</span>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('confirmModal')">Hủy</button>
+      <button class="btn-primary" onclick="finalConfirm()">Thanh toán ngay</button>
+    </div>
+  </div>
+</div>

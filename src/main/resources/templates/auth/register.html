@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng Ký – ThuanCinema</title>
+<link rel='icon' type='image/png' href='/favicon.png'>
+<link rel="stylesheet" href="/css/cinema.css">
+<style>
+body{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 20% 50%,rgba(244,185,66,.1) 0%,transparent 50%),radial-gradient(ellipse at 80% 50%,rgba(230,57,70,.08) 0%,transparent 50%),var(--bg)}
+.auth-page{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.auth-layout{display:grid;grid-template-columns:1fr 1fr;max-width:900px;width:100%;background:var(--s1);border:1px solid var(--bdr);border-radius:20px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.auth-left{background:linear-gradient(135deg,#1a0a00,#0a1500,#001015);padding:50px 40px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.auth-left::before{content:'🎟';position:absolute;right:-10px;bottom:-20px;font-size:180px;opacity:.06}
+.auth-left h2{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1.1;margin-bottom:14px}
+.auth-left h2 span{color:var(--gold)}
+.auth-left p{font-size:14px;color:var(--txt2);line-height:1.7;margin-bottom:28px}
+.perk{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--txt2);margin-bottom:12px}
+.perk-icon{width:32px;height:32px;border-radius:8px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.25);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.auth-right{padding:36px}
+.tab-switcher{display:flex;background:var(--s2);border-radius:10px;padding:4px;margin-bottom:22px}
+.tsw{flex:1;padding:9px;border-radius:7px;border:none;background:transparent;color:var(--txt2);cursor:pointer;font-size:13px;font-weight:600;transition:.2s;font-family:'Inter',sans-serif}
+.tsw.active{background:var(--s4);color:var(--txt)}
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.social-btn{background:var(--s2);border:1px solid var(--bdr);border-radius:9px;padding:10px;cursor:pointer;font-size:13px;font-weight:500;color:var(--txt);display:flex;align-items:center;justify-content:center;gap:7px;transition:.2s;font-family:'Inter',sans-serif}
+.social-btn:hover{border-color:var(--bdr2);background:var(--s3)}
+.divider{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:11px;color:var(--txt3)}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.input-wrap{position:relative;margin-bottom:14px}
+.input-wrap input{width:100%;background:var(--s2);border:1px solid var(--bdr);border-radius:9px;padding:12px 14px 12px 42px;color:var(--txt);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:.2s}
+.input-wrap input:focus{border-color:var(--gold)}
+.input-wrap input::placeholder{color:var(--txt3)}
+.input-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:16px}
+.strength{display:flex;gap:4px;margin-top:6px}
+.sbar{flex:1;height:3px;border-radius:2px;background:var(--s3);transition:.3s}
+.sbar.weak{background:var(--red)}
+.sbar.ok{background:var(--gold)}
+.sbar.strong{background:var(--green)}
+.strength-lbl{font-size:10px;color:var(--txt3);margin-top:4px}
+.auth-btn{width:100%;background:linear-gradient(135deg,var(--red),#FF5566);border:none;color:#fff;padding:13px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;transition:.2s;margin-top:4px;margin-bottom:14px;letter-spacing:.02em}
+.auth-btn:hover{opacity:.88;transform:translateY(-1px)}
+@media(max-width:640px){.auth-layout{grid-template-columns:1fr}.auth-left{display:none}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: user-header}"></nav>
+
+<div class="auth-page">
+  <div class="auth-layout">
+    <!-- LEFT -->
+    <div class="auth-left">
+      <div style="font-size:48px;margin-bottom:16px">🎉</div>
+      <h2>THAM GIA<br>CÙNG TRIỆU<br><span>CINEPHILE</span></h2>
+      <p>Đăng ký miễn phí và nhận ngay ưu đãi đặc biệt dành cho thành viên mới. Trải nghiệm điện ảnh tuyệt vời hơn mỗi ngày.</p>
+      <div class="perk"><div class="perk-icon">🎁</div><span>Tặng ngay 1 vé miễn phí khi đăng ký</span></div>
+      <div class="perk"><div class="perk-icon">💰</div><span>Tích điểm đổi vé từ lần xem đầu tiên</span></div>
+      <div class="perk"><div class="perk-icon">⚡</div><span>Đặt vé ưu tiên cho xuất chiếu đặc biệt</span></div>
+      <div class="perk"><div class="perk-icon">🎂</div><span>Ưu đãi sinh nhật hàng năm đặc biệt</span></div>
+      <div style="margin-top:24px;background:rgba(244,185,66,.1);border:1px solid rgba(244,185,66,.2);border-radius:10px;padding:14px">
+        <div style="font-size:11px;color:var(--gold);font-weight:600;margin-bottom:4px">🎁 THÀNH VIÊN MỚI</div>
+        <div style="font-size:22px;font-family:'Bebas Neue',sans-serif;color:var(--txt)">1 VÉ MIỄN PHÍ</div>
+        <div style="font-size:11px;color:var(--txt2)">Áp dụng cho phim 2D bất kỳ</div>
+      </div>
+    </div>
+    <!-- RIGHT -->
+    <div class="auth-right">
+      <div style="text-align:center;margin-bottom:22px"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.05em">THUAN<span style="color:var(--gold)">CINEMA</span></div></div>
+      <div class="tab-switcher">
+        <button class="tsw" onclick="window.location.href='/auth/login'">Đăng Nhập</button>
+        <button class="tsw active">Đăng Ký</button>
+      </div>
+      <div class="social-row">
+        <button class="social-btn">🌐 Google</button>
+        <button class="social-btn">📘 Facebook</button>
+      </div>
+      <div class="divider">hoặc đăng ký bằng email</div>
+      <div class="form-row">
+        <div class="input-wrap"><span class="input-icon">👤</span><input type="text" placeholder="Họ" id="regHo"></div>
+        <div class="input-wrap"><span class="input-icon">👤</span><input type="text" placeholder="Tên" id="regTen"></div>
+      </div>
+      <div class="input-wrap"><span class="input-icon">✉️</span><input type="email" placeholder="Email" id="regEmail"></div>
+      <div class="input-wrap"><span class="input-icon">📱</span><input type="tel" placeholder="Số điện thoại" id="regPhone"></div>
+      <div class="input-wrap" style="margin-bottom:6px">
+        <span class="input-icon">🔒</span>
+        <input type="password" placeholder="Mật khẩu (ít nhất 8 ký tự)" id="regPass" oninput="checkStrength(this.value)">
+      </div>
+      <div class="strength"><div class="sbar" id="s1"></div><div class="sbar" id="s2"></div><div class="sbar" id="s3"></div><div class="sbar" id="s4"></div></div>
+      <div class="strength-lbl" id="strengthLbl">Nhập mật khẩu</div>
+      <div class="input-wrap" style="margin-top:14px"><span class="input-icon">🔒</span><input type="password" placeholder="Xác nhận mật khẩu" id="regPass2"></div>
+      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;margin-top:4px">
+        <input type="checkbox" id="agreeTerms" style="margin-top:2px">
+        <label for="agreeTerms" style="font-size:11px;color:var(--txt2);line-height:1.5">Tôi đồng ý với <a href="#" style="color:var(--gold)">Điều khoản sử dụng</a> và <a href="#" style="color:var(--gold)">Chính sách bảo mật</a> của ThuanCinema</label>
+      </div>
+      <button class="auth-btn" onclick="doRegister()">🎉 Đăng Ký Ngay – Nhận Vé Miễn Phí</button>
+      <div style="font-size:12px;color:var(--txt2);text-align:center">Đã có tài khoản? <a href="/auth/login" style="color:var(--gold);font-weight:600">Đăng nhập</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function checkStrength(v){
+  const bars=[document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3'),document.getElementById('s4')];
+  const lbl=document.getElementById('strengthLbl');
+  bars.forEach(b=>{b.className='sbar';});
+  if(v.length===0){lbl.textContent='Nhập mật khẩu';return;}
+  let score=0;
+  if(v.length>=8)score++;
+  if(/[A-Z]/.test(v))score++;
+  if(/[0-9]/.test(v))score++;
+  if(/[^A-Za-z0-9]/.test(v))score++;
+  const classes=['weak','weak','ok','strong'];
+  const labels=['Rất yếu','Yếu','Trung bình','Mạnh'];
+  for(let i=0;i<score;i++)bars[i].className='sbar '+classes[score-1];
+  lbl.textContent='Độ mạnh: '+labels[score-1];
+}
+function doRegister(){
+  const agree=document.getElementById('agreeTerms').checked;
+  if(!agree){alert('Vui lòng đồng ý điều khoản!');return;}
+  const pass=document.getElementById('regPass').value;
+  const pass2=document.getElementById('regPass2').value;
+  if(pass!==pass2){alert('Mật khẩu xác nhận không khớp!');return;}
+  if(pass.length<8){alert('Mật khẩu phải ít nhất 8 ký tự!');return;}
+  alert('🎉 Đăng ký thành công! Kiểm tra email để xác nhận tài khoản. Bạn đã nhận được 1 vé miễn phí!');
+  window.location.href='/';
+}
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,45 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+pom.xml.bak
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output
+out/
+bin/
+build/
+
+# Spring Boot
+spring-boot-devtools.properties
+application-*.properties
+!application-prod.properties
+!application-dev.properties
+
+# Database
+*.db
+*.sqlite
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp

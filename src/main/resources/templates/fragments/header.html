@@ -1,0 +1,23 @@
+<header class="header" xmlns:th="http://www.thymeleaf.org">
+  <div class="header-inner">
+    <a class="logo" href="/">
+      <div class="logo-icon">🎬</div>
+      <div class="logo-text">CINE<span>MAX</span></div>
+    </a>
+    <nav class="nav">
+      <button class="nav-btn active" onclick="setNav(this,'now')">Đang chiếu</button>
+      <button class="nav-btn" onclick="setNav(this,'soon')">Sắp chiếu</button>
+      <button class="nav-btn" onclick="setNav(this,'early')">Xuất chiếu sớm</button>
+      <button class="nav-btn" onclick="setNav(this,'showtimes')">Lịch chiếu</button>
+    </nav>
+    <div class="header-right">
+      <button class="icon-btn" onclick="openModal('cartModal')">
+        🎟️ Vé của tôi
+        <span class="badge" id="cartBadge" style="display:none">0</span>
+      </button>
+      <div id="loginArea">
+        <button class="login-btn" onclick="openLoginModal()">Đăng nhập</button>
+      </div>
+    </div>
+  </div>
+</header>

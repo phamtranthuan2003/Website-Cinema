@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xuất Chiếu Sớm – ThuanCinema</title>
+<link rel='icon' type='image/png' href='/favicon.png'>
+<link rel="stylesheet" href="/css/cinema.css">
+<style>
+.early-hero{background:linear-gradient(135deg,#1a0a00,#2a1500,#0a0010);border:1px solid rgba(244,185,66,.2);border-radius:18px;padding:36px;margin-bottom:32px;display:flex;align-items:center;gap:32px;position:relative;overflow:hidden}
+.early-hero::before{content:'⚡';position:absolute;right:30px;top:20px;font-size:100px;opacity:.08}
+.early-hero-icon{font-size:64px;flex-shrink:0}
+.early-hero h2{font-family:'Bebas Neue',sans-serif;font-size:36px;margin-bottom:8px}
+.early-hero h2 span{color:var(--gold)}
+.early-hero p{font-size:14px;color:var(--txt2);line-height:1.6;max-width:500px}
+.early-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:50px}
+.early-card{background:var(--s1);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;transition:.25s;cursor:pointer}
+.early-card:hover{border-color:rgba(244,185,66,.45);transform:translateY(-4px);box-shadow:0 16px 50px rgba(0,0,0,.5)}
+.ec-banner{height:180px;display:flex;align-items:center;justify-content:center;font-size:72px;position:relative;overflow:hidden}
+.ec-early-badge{position:absolute;top:14px;left:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-size:10px;font-weight:800;padding:4px 10px;border-radius:5px;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:4px}
+.ec-date-badge{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.75);border:1px solid rgba(244,185,66,.4);border-radius:7px;padding:6px 10px;text-align:center;backdrop-filter:blur(8px)}
+.ec-date-badge .d{font-size:20px;font-weight:800;color:var(--gold);line-height:1;font-family:'Bebas Neue',sans-serif}
+.ec-date-badge .m{font-size:10px;color:var(--txt2)}
+.ec-body{padding:18px}
+.ec-title{font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:6px}
+.ec-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.ec-price{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.ec-price .old{font-size:13px;color:var(--txt3);text-decoration:line-through}
+.ec-price .new{font-size:18px;font-weight:700;color:var(--gold)}
+.ec-price .disc{background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px}
+.ec-slots{font-size:11px;color:var(--txt3);margin-bottom:14px}
+.ec-slots span{color:var(--red2);font-weight:600}
+</style>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: user-header}"></nav>
+<div class="tab-bar">
+  <div class="tab-inner">
+    <a href="/movies/now-showing" class="tab">🎬 Đang Chiếu</a>
+    <a href="/movies/coming-soon" class="tab">⏰ Sắp Chiếu</a>
+    <a href="/movies/early-screening" class="tab active">⚡ Xuất Chiếu Sớm</a>
+    <a href="/schedule" class="tab">📅 Lịch Chiếu</a>
+  </div>
+</div>
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb"><a href="/">Trang Chủ</a> › Xuất Chiếu Sớm</div>
+    <h1>Xuất <span>Chiếu Sớm</span></h1>
+    <p style="color:var(--txt2);font-size:14px;margin-top:6px">Trải nghiệm phim trước ngày ra mắt chính thức – số lượng vé giới hạn!</p>
+  </div>
+</div>
+<div class="main">
+  <div class="early-hero">
+    <div class="early-hero-icon">⚡</div>
+    <div>
+      <h2>XEM TRƯỚC – <span>ĐẶT NGAY</span></h2>
+      <p>Xuất chiếu sớm là cơ hội hiếm có để xem những bộ phim bom tấn trước khi ra rạp toàn quốc. Vé giới hạn, đặt ngay trước khi hết!</p>
+      <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+        <div style="background:var(--s3);border-radius:8px;padding:10px 16px;text-align:center"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold)">5</div><div style="font-size:11px;color:var(--txt3)">Phim Sắp Có</div></div>
+        <div style="background:var(--s3);border-radius:8px;padding:10px 16px;text-align:center"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--red2)">Giới Hạn</div><div style="font-size:11px;color:var(--txt3)">Số Lượng Vé</div></div>
+        <div style="background:var(--s3);border-radius:8px;padding:10px 16px;text-align:center"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--green)">Sớm 3 Ngày</div><div style="font-size:11px;color:var(--txt3)">Trước Ra Rạp</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-hd"><div class="sec-title"><div class="sec-line"></div>Xuất Chiếu <span>Đặc Biệt</span></div></div>
+  <div class="early-grid">
+    <div class="early-card">
+      <div class="ec-banner" style="background:linear-gradient(135deg,#1a0030,#4a0080)">🦸<div class="ec-early-badge">⚡ Chiếu Sớm</div><div class="ec-date-badge"><div class="d">17</div><div class="m">THÁNG 5</div></div></div>
+      <div class="ec-body">
+        <div class="ec-title">AVENGERS: SECRET WARS</div>
+        <div class="ec-meta"><span class="tag">IMAX</span><span class="tag">4DX</span><span class="tag">Hành Động</span></div>
+        <div class="ec-price"><span class="old">180.000đ</span><span class="new">135.000đ</span><span class="disc">-25%</span></div>
+        <div class="ec-slots">Chỉ còn <span>48 ghế</span> · Xuất 20:00 ngày 17/05</div>
+        <a href="/booking/seat-selection" class="btn-red" style="width:100%;text-align:center;display:block;font-size:13px;font-weight:700;padding:11px">⚡ Đặt Vé Ngay</a>
+      </div>
+    </div>
+    <div class="early-card">
+      <div class="ec-banner" style="background:linear-gradient(135deg,#0a0520,#200a45)">🦇<div class="ec-early-badge">⚡ Chiếu Sớm</div><div class="ec-date-badge"><div class="d">19</div><div class="m">THÁNG 5</div></div></div>
+      <div class="ec-body">
+        <div class="ec-title">DARK KNIGHT LEGACY</div>
+        <div class="ec-meta"><span class="tag">IMAX</span><span class="tag">Siêu Anh Hùng</span></div>
+        <div class="ec-price"><span class="old">170.000đ</span><span class="new">119.000đ</span><span class="disc">-30%</span></div>
+        <div class="ec-slots">Chỉ còn <span>32 ghế</span> · Xuất 19:30 ngày 19/05</div>
+        <a href="/booking/seat-selection" class="btn-red" style="width:100%;text-align:center;display:block;font-size:13px;font-weight:700;padding:11px">⚡ Đặt Vé Ngay</a>
+      </div>
+    </div>
+    <div class="early-card">
+      <div class="ec-banner" style="background:linear-gradient(135deg,#102000,#204010)">🐉<div class="ec-early-badge">⚡ Chiếu Sớm</div><div class="ec-date-badge"><div class="d">22</div><div class="m">THÁNG 5</div></div></div>
+      <div class="ec-body">
+        <div class="ec-title">HOW TO TRAIN YOUR DRAGON</div>
+        <div class="ec-meta"><span class="tag">3D</span><span class="tag">Hoạt Hình</span><span class="tag">T13+</span></div>
+        <div class="ec-price"><span class="old">160.000đ</span><span class="new">120.000đ</span><span class="disc">-25%</span></div>
+        <div class="ec-slots">Chỉ còn <span>67 ghế</span> · Xuất 10:00 ngày 22/05</div>
+        <a href="/booking/seat-selection" class="btn-red" style="width:100%;text-align:center;display:block;font-size:13px;font-weight:700;padding:11px">⚡ Đặt Vé Ngay</a>
+      </div>
+    </div>
+  </div>
+</div>
+<footer th:replace="~{fragments/layout :: user-footer}"></footer>
+</body>
+</html>
+
+

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chọn Ghế – ThuanCinema</title>
+<link rel='icon' type='image/png' href='/favicon.png'>
+<link rel="stylesheet" href="/css/cinema.css">
+<style>
+.booking-layout{display:grid;grid-template-columns:1fr 340px;gap:24px}
+.seat-box{background:var(--s1);border:1px solid var(--bdr);border-radius:16px;padding:24px}
+.seat-box-title{font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:6px}
+.movie-info-bar{display:flex;align-items:center;gap:12px;background:var(--s2);border:1px solid var(--bdr);border-radius:10px;padding:12px 16px;margin-bottom:24px}
+.mib-icon{font-size:28px}
+.mib-info h4{font-size:14px;font-weight:600}
+.mib-info p{font-size:12px;color:var(--txt2)}
+.mib-time{margin-left:auto;text-align:right}
+.mib-time .show-time{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--gold)}
+.mib-time .show-room{font-size:11px;color:var(--txt3)}
+.seat-area{overflow-x:auto;padding:10px 0}
+.summary-box{background:var(--s1);border:1px solid var(--bdr);border-radius:16px;padding:22px;height:fit-content;position:sticky;top:80px}
+.sb-title{font-family:'Bebas Neue',sans-serif;font-size:20px;margin-bottom:18px;color:var(--gold)}
+.sb-movie{display:flex;gap:12px;align-items:center;background:var(--s2);border:1px solid var(--bdr);border-radius:10px;padding:12px;margin-bottom:16px}
+.sb-movie-icon{font-size:28px}
+.sb-movie-info h4{font-size:13px;font-weight:600}
+.sb-movie-info p{font-size:11px;color:var(--txt2);margin-top:2px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13px;border-bottom:1px solid var(--bdr)}
+.sb-row:last-of-type{border-bottom:none}
+.sb-row .lbl{color:var(--txt2)}
+.sb-row .val{font-weight:600}
+.sb-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;font-size:16px;font-weight:700;border-top:2px solid var(--bdr);margin-top:8px}
+.sb-total .total-price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold)}
+.selected-seats-display{background:var(--s2);border:1px solid var(--bdr);border-radius:8px;padding:10px;margin:12px 0;min-height:42px;font-size:12px;color:var(--txt3)}
+.selected-seats-display span{background:var(--gold);color:#000;border-radius:4px;padding:2px 7px;font-size:11px;font-weight:700;margin:2px;display:inline-block}
+.ticket-type-row{display:flex;gap:8px;margin:14px 0}
+.ticket-type{flex:1;background:var(--s2);border:1px solid var(--bdr);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:.2s}
+.ticket-type:hover,.ticket-type.active{border-color:var(--gold);background:rgba(244,185,66,.08)}
+.ticket-type .type-name{font-size:12px;font-weight:600;margin-bottom:3px}
+.ticket-type .type-price{font-size:13px;color:var(--gold);font-weight:700}
+@media(max-width:900px){.booking-layout{grid-template-columns:1fr}.summary-box{position:static}}
+</style>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: user-header}"></nav>
+
+<!-- STEPS -->
+<div style="background:var(--s1);border-bottom:1px solid var(--bdr);padding:14px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:0">
+    <div style="display:flex;align-items:center;gap:8px;color:var(--gold)"><div style="width:28px;height:28px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">1</div><span style="font-size:13px;font-weight:600">Chọn Ghế</span></div>
+    <div style="flex:1;height:2px;background:var(--bdr);margin:0 14px"></div>
+    <div style="display:flex;align-items:center;gap:8px;color:var(--txt3)"><div style="width:28px;height:28px;border-radius:50%;background:var(--s3);color:var(--txt3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">2</div><span style="font-size:13px">Xác Nhận</span></div>
+    <div style="flex:1;height:2px;background:var(--bdr);margin:0 14px"></div>
+    <div style="display:flex;align-items:center;gap:8px;color:var(--txt3)"><div style="width:28px;height:28px;border-radius:50%;background:var(--s3);color:var(--txt3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">3</div><span style="font-size:13px">Thanh Toán</span></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="booking-layout">
+    <!-- SEAT PICKER -->
+    <div class="seat-box">
+      <div class="seat-box-title">Chọn Ghế Ngồi</div>
+      <p style="font-size:12px;color:var(--txt3);margin-bottom:18px">Nhấp vào ghế để chọn/bỏ chọn</p>
+      <div class="movie-info-bar">
+        <div class="mib-icon">🦸</div>
+        <div class="mib-info"><h4>Avengers: Secret Wars</h4><p>CGV Vincom Center · IMAX · Thứ 3, 05/05/2026</p></div>
+        <div class="mib-time"><div class="show-time">17:00</div><div class="show-room">Phòng IMAX 1</div></div>
+      </div>
+      <!-- TICKET TYPE -->
+      <div class="ticket-type-row">
+        <div class="ticket-type active" onclick="setType(this,'Người lớn',130000)"><div class="type-name">Người Lớn</div><div class="type-price">130.000đ</div></div>
+        <div class="ticket-type" onclick="setType(this,'Trẻ em',90000)"><div class="type-name">Trẻ Em</div><div class="type-price">90.000đ</div></div>
+        <div class="ticket-type" onclick="setType(this,'Sinh viên',105000)"><div class="type-name">Sinh Viên</div><div class="type-price">105.000đ</div></div>
+      </div>
+      <!-- SEAT MAP -->
+      <div class="seat-area">
+        <div class="screen-bar">MÀN HÌNH</div>
+        <div class="seat-legend">
+          <div class="leg-item"><div class="leg-dot" style="background:var(--s3);border:1px solid var(--bdr)"></div>Trống</div>
+          <div class="leg-item"><div class="leg-dot" style="background:var(--gold)"></div>Đang chọn</div>
+          <div class="leg-item"><div class="leg-dot" style="background:var(--s2);opacity:.4"></div>Đã bán</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#1e0a3a;border:1px solid var(--purple)"></div>VIP</div>
+        </div>
+        <div class="seat-grid" id="seatGrid"></div>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <div class="sb-title">🎟 Đơn Đặt Vé</div>
+      <div class="sb-movie">
+        <div class="sb-movie-icon">🦸</div>
+        <div class="sb-movie-info"><h4>Avengers: Secret Wars</h4><p>IMAX · 17:00 · 05/05/2026</p><p>CGV Vincom Center</p></div>
+      </div>
+      <div style="font-size:12px;color:var(--txt2);margin-bottom:6px">Ghế đã chọn:</div>
+      <div class="selected-seats-display" id="seatDisplay"><span style="background:transparent;color:var(--txt3)">Chưa chọn ghế nào</span></div>
+      <div>
+        <div class="sb-row"><span class="lbl">Loại vé</span><span class="val" id="ticketTypeDisplay">Người lớn</span></div>
+        <div class="sb-row"><span class="lbl">Số ghế</span><span class="val" id="seatCountDisplay">0</span></div>
+        <div class="sb-row"><span class="lbl">Giá/ghế</span><span class="val" id="pricePerDisplay">130.000đ</span></div>
+        <div class="sb-row"><span class="lbl">Phụ phí</span><span class="val">5.000đ</span></div>
+      </div>
+      <div class="sb-total"><span>Tổng cộng</span><span class="total-price" id="totalDisplay">0đ</span></div>
+      <a href="/booking/confirm" id="confirmBtn" class="btn-red" style="display:block;text-align:center;font-size:14px;font-weight:700;padding:13px;border-radius:9px;margin-top:16px;opacity:.5;pointer-events:none">Tiếp Tục →</a>
+      <p style="font-size:11px;color:var(--txt3);text-align:center;margin-top:10px">Giữ ghế trong 10 phút</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROWS=['A','B','C','D','E','F','G','H'];
+const COLS=10;
+const BOOKED={'B3':1,'B4':1,'C7':1,'D2':1,'D3':1,'E5':1,'F8':1,'G1':1,'G9':1};
+const VIP_ROWS=['F','G','H'];
+let selected=new Set();
+let pricePerSeat=130000;
+let ticketType='Người lớn';
+
+function buildGrid(){
+  const g=document.getElementById('seatGrid');
+  g.innerHTML='';
+  ROWS.forEach(r=>{
+    const row=document.createElement('div');
+    row.className='seat-row';
+    row.innerHTML=`<div class="row-lbl">${r}</div>`;
+    for(let c=1;c<=COLS;c++){
+      if(c===6){const gap=document.createElement('div');gap.className='seat-gap';row.appendChild(gap);}
+      const key=r+c;
+      const seat=document.createElement('button');
+      seat.className='seat '+(BOOKED[key]?'bk':(VIP_ROWS.includes(r)?'vip':'av'));
+      seat.textContent=c;
+      seat.dataset.key=key;
+      seat.dataset.vip=VIP_ROWS.includes(r)?'1':'0';
+      if(!BOOKED[key]) seat.onclick=()=>toggleSeat(seat,key);
+      row.appendChild(seat);
+    }
+    row.innerHTML+=`<div class="row-lbl">${r}</div>`;
+    g.appendChild(row);
+  });
+}
+
+function toggleSeat(el,key){
+  if(selected.has(key)){selected.delete(key);el.className='seat '+(el.dataset.vip==='1'?'vip':'av');}
+  else{selected.add(key);el.className='seat '+(el.dataset.vip==='1'?'vip sel':'av sel');}
+  updateSummary();
+}
+
+function updateSummary(){
+  const seats=[...selected].sort();
+  const d=document.getElementById('seatDisplay');
+  d.innerHTML=seats.length?seats.map(s=>`<span>${s}</span>`).join(''):'<span style="background:transparent;color:var(--txt3)">Chưa chọn ghế nào</span>';
+  document.getElementById('seatCountDisplay').textContent=seats.length;
+  const total=seats.length*pricePerSeat+5000;
+  document.getElementById('totalDisplay').textContent=total.toLocaleString('vi-VN')+'đ';
+  const btn=document.getElementById('confirmBtn');
+  btn.style.opacity=seats.length?'1':'0.5';
+  btn.style.pointerEvents=seats.length?'auto':'none';
+}
+
+function setType(el,name,price){
+  document.querySelectorAll('.ticket-type').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ticketType=name; pricePerSeat=price;
+  document.getElementById('ticketTypeDisplay').textContent=name;
+  document.getElementById('pricePerDisplay').textContent=price.toLocaleString('vi-VN')+'đ';
+  updateSummary();
+}
+
+buildGrid();
+</script>
+</body>
+</html>
+
+

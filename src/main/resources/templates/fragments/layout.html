@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Các thẻ head chung có thể để ở đây nếu dùng th:replace cả head -->
+</head>
+<body>
+
+    <!-- ======================= USER FRAGMENTS ======================= -->
+    
+    <!-- Header của User -->
+    <nav th:fragment="user-header" class="nav">
+      <div class="nav-inner">
+        <a href="/" class="logo"><div class="logo-icon">🎬</div><div class="logo-name">THUAN<span>CINEMA</span></div></a>
+        <div class="nav-links">
+          <a href="/movies/now-showing" class="nav-link">Đang Chiếu</a>
+          <a href="/movies/coming-soon" class="nav-link">Sắp Chiếu</a>
+          <a href="/movies/early-screening" class="nav-link">Xuất Chiếu Sớm</a>
+          <a href="/schedule" class="nav-link">Lịch Chiếu</a>
+        </div>
+        <div class="nav-right">
+          <a href="/user/my-tickets" class="btn-ghost">🎟 Vé Của Tôi</a>
+          <a href="/auth/login" class="btn-red">Đăng Nhập</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Footer của User -->
+    <footer th:fragment="user-footer" class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo"><div class="logo-icon">🎬</div><div class="logo-name">THUAN<span style="color:var(--gold)">CINEMA</span></div></div>
+            <p>Nền tảng đặt vé xem phim hàng đầu Việt Nam.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Phim</h4>
+            <a href="/movies/now-showing">Đang Chiếu</a>
+            <a href="/movies/coming-soon">Sắp Chiếu</a>
+            <a href="/movies/early-screening">Xuất Chiếu Sớm</a>
+            <a href="/schedule">Lịch Chiếu</a>
+          </div>
+          <div class="footer-col">
+            <h4>Hệ Thống</h4>
+            <a href="/admin/dashboard">Admin Dashboard</a>
+            <h4>Tài Khoản</h4>
+            <a href="/auth/login">Đăng Nhập</a>
+            <a href="/auth/register">Đăng Ký</a>
+            <a href="/user/my-tickets">Vé Của Tôi</a>
+          </div>
+          <div class="footer-col">
+            <h4>Hỗ Trợ</h4>
+            <a href="#">Liên Hệ</a>
+            <a href="#">FAQ</a>
+          </div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 ThuanCinema</span><span>🎬 Phim hay • Giá tốt</span></div>
+      </div>
+    </footer>
+
+
+    <!-- ======================= ADMIN FRAGMENTS ======================= -->
+
+    <!-- Sidebar của Admin -->
+    <div th:fragment="admin-sidebar(activePage)" class="admin-sidebar">
+      <div class="admin-logo">
+        <div class="logo-name" style="font-size:24px;font-family:'Bebas Neue',sans-serif">THUAN<span style="color:var(--gold)">ADMIN</span></div>
+      </div>
+      <div class="admin-nav">
+        <a href="/admin/dashboard" th:classappend="${activePage == 'dashboard' ? 'active' : ''}" class="admin-nav-link">📊 Dashboard</a>
+        <a href="/admin/counter-booking" th:classappend="${activePage == 'counter' ? 'active' : ''}" class="admin-nav-link">🛒 Bán Vé Tại Quầy</a>
+        <a href="/admin/movies" th:classappend="${activePage == 'movies' ? 'active' : ''}" class="admin-nav-link">🎬 Quản Lý Phim</a>
+        <a href="/admin/screenings" th:classappend="${activePage == 'screenings' ? 'active' : ''}" class="admin-nav-link">🕐 Suất Chiếu</a>
+        <a href="/admin/categories" th:classappend="${activePage == 'categories' ? 'active' : ''}" class="admin-nav-link">📂 Danh Mục</a>
+        <a href="/admin/tickets" th:classappend="${activePage == 'tickets' ? 'active' : ''}" class="admin-nav-link">🎟 Quản Lý Vé</a>
+        <a href="/admin/users" th:classappend="${activePage == 'users' ? 'active' : ''}" class="admin-nav-link">👥 Người Dùng</a>
+        <a href="/admin/promos" th:classappend="${activePage == 'promos' ? 'active' : ''}" class="admin-nav-link">🎁 Khuyến Mãi</a>
+        
+        <div style="margin-top:auto;padding:20px">
+          <a href="/" class="admin-nav-link" style="color:#ef4444">🚪 Thoát Admin</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header của Admin (Thanh top bar) -->
+    <div th:fragment="admin-header(title, subtitle)" class="admin-header">
+      <h1><th:block th:text="${title}"></th:block> <span th:text="${subtitle}"></span></h1>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span style="font-size:13px;color:#666" th:text="${#calendars.format(#calendars.createNow(), 'dd/MM/yyyy')}">05/05/2026</span>
+        <div class="avatar" style="width:36px;height:36px;font-size:14px">AD</div>
+      </div>
+    </div>
+
+</body>
+</html>

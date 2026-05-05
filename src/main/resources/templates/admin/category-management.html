@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản Lý Danh Mục – ThuanCinema</title>
+<link rel='icon' type='image/png' href='/favicon.png'>
+<link rel="stylesheet" href="/css/cinema.css">
+<style>
+:root{--sidebar-w:260px}
+body{background:#0a0a0c;display:flex;min-height:100vh}
+.admin-sidebar{width:var(--sidebar-w);background:#111;border-right:1px solid #222;display:flex;flex-direction:column;position:fixed;height:100vh;z-index:100}
+.admin-logo{padding:24px;border-bottom:1px solid #222;text-align:center}
+.admin-nav{flex:1;padding:20px 0}
+.admin-nav-link{display:flex;align-items:center;gap:12px;padding:14px 24px;color:#888;text-decoration:none;transition:.2s;font-size:14px;font-weight:500}
+.admin-nav-link:hover,.admin-nav-link.active{background:rgba(244,185,66,.1);color:var(--gold);border-right:3px solid var(--gold)}
+.admin-content{flex:1;margin-left:var(--sidebar-w);padding:30px}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.admin-header h1{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px}
+.admin-card{background:#18181b;border:1px solid #222;border-radius:12px;padding:24px}
+.category-item{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#111;border:1px solid #333;border-radius:10px;margin-bottom:12px;transition:.2s}
+.category-item:hover{border-color:var(--gold);transform:translateX(5px)}
+.cat-info{display:flex;align-items:center;gap:12px}
+.cat-icon{width:40px;height:40px;background:#18181b;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.cat-name{font-weight:600;font-size:15px}
+.cat-count{font-size:12px;color:#666}
+.btn-action{padding:6px;border-radius:6px;border:1px solid #333;background:transparent;color:#888;cursor:pointer;transition:.2s}
+.btn-action:hover{border-color:var(--gold);color:var(--gold)}
+.form-control{width:100%;background:#111;border:1px solid #333;border-radius:8px;padding:12px;color:#fff;font-family:'Inter',sans-serif;outline:none;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: admin-sidebar(activePage='categories')}"></div>
+
+<div class="admin-content">
+  <div th:replace="~{fragments/layout :: admin-header(title='Quản Lý', subtitle='Danh Mục')}"></div>
+
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:30px">
+    <div class="admin-card">
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:20px;margin-bottom:20px">Thêm Danh Mục Mới</h3>
+      <div class="form-group"><label style="font-size:12px;color:#888;display:block;margin-bottom:8px">Tên danh mục</label><input type="text" class="form-control" placeholder="Ví dụ: Hành động"></div>
+      <div class="form-group"><label style="font-size:12px;color:#888;display:block;margin-bottom:8px">Icon / Emoji</label><input type="text" class="form-control" placeholder="Ví dụ: 🔥"></div>
+      <div class="form-group"><label style="font-size:12px;color:#888;display:block;margin-bottom:8px">Mô tả</label><textarea class="form-control" style="height:80px" placeholder="Mô tả ngắn gọn..."></textarea></div>
+      <button class="btn-red" style="width:100%" onclick="alert('Đã thêm danh mục!')">Lưu Danh Mục</button>
+    </div>
+
+    <div class="admin-card">
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:20px;margin-bottom:20px">Danh Sách Danh Mục</h3>
+      <div class="category-item">
+        <div class="cat-info"><div class="cat-icon">🔥</div><div><div class="cat-name">Hành Động</div><div class="cat-count">24 phim</div></div></div>
+        <div style="display:flex;gap:8px"><button class="btn-action">✏️</button><button class="btn-action">🗑️</button></div>
+      </div>
+      <div class="category-item">
+        <div class="cat-info"><div class="cat-icon">❤️</div><div><div class="cat-name">Tình Cảm</div><div class="cat-count">12 phim</div></div></div>
+        <div style="display:flex;gap:8px"><button class="btn-action">✏️</button><button class="btn-action">🗑️</button></div>
+      </div>
+      <div class="category-item">
+        <div class="cat-info"><div class="cat-icon">👻</div><div><div class="cat-name">Kinh Dị</div><div class="cat-count">18 phim</div></div></div>
+        <div style="display:flex;gap:8px"><button class="btn-action">✏️</button><button class="btn-action">🗑️</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
