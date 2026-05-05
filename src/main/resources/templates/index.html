@@ -37,6 +37,7 @@
 <body>
 
 <nav th:replace="~{fragments/layout :: user-header}"></nav>
+<div th:replace="~{fragments/layout :: user-tabs(activeTab='now')}"></div>
 
 <!-- HERO -->
 <section class="hero">
@@ -59,15 +60,6 @@
     </div>
   </div>
 </section>
-
-<!-- TAB BAR -->
-<div class="tab-bar">
-  <div class="tab-inner">
-    <button class="tab active" onclick="switchTab('now')">🎬 Đang Chiếu</button>
-    <button class="tab" onclick="switchTab('soon')">⏰ Sắp Chiếu</button>
-    <button class="tab" onclick="switchTab('early')">⚡ Xuất Chiếu Sớm</button>
-  </div>
-</div>
 
 <div class="main">
   <!-- FEATURED -->

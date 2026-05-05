@@ -136,7 +136,7 @@
         <button class="coupon-btn" onclick="applyCoupon()">Áp Dụng</button>
       </div>
 
-      <a href="/user/my-tickets" class="btn-red" style="display:block;text-align:center;font-size:15px;font-weight:700;padding:14px;border-radius:9px;margin-top:6px">🎟 Thanh Toán Ngay</a>
+      <button onclick="finishPayment()" class="btn-red" style="width:100%;text-align:center;font-size:15px;font-weight:700;padding:14px;border-radius:9px;margin-top:6px;border:none">🎟 Thanh Toán Ngay</button>
       <div style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px">
         <span style="font-size:11px;color:var(--txt3)">🔒 Thanh toán được bảo mật 256-bit SSL</span>
       </div>
@@ -147,8 +147,29 @@
   </div>
 </div>
 
+<!-- SUCCESS MODAL -->
+<div id="successModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.9);z-index:1000;align-items:center;justify-content:center">
+  <div style="background:var(--s1);border:1px solid var(--gold);border-radius:20px;padding:40px;max-width:400px;width:90%;text-align:center">
+    <div style="font-size:80px;margin-bottom:20px">🎉</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold);margin-bottom:10px">THANH TOÁN THÀNH CÔNG!</h2>
+    <p style="color:var(--txt2);font-size:14px;line-height:1.6;margin-bottom:30px">Chúc mừng bạn đã đặt vé thành công. Mã vé điện tử đã được gửi về email của bạn. Hãy xuất trình mã QR tại quầy để nhận vé giấy.</p>
+    <div style="background:var(--s2);padding:15px;border-radius:12px;margin-bottom:30px;border:1px dashed var(--bdr)">
+      <div style="font-size:12px;color:var(--txt3);margin-bottom:5px">Mã đặt vé của bạn:</div>
+      <div style="font-family:monospace;font-size:20px;font-weight:700;color:var(--gold);letter-spacing:2px">#TC20260505-0042</div>
+    </div>
+    <a href="/user/my-tickets" class="btn-red" style="display:block;text-align:center;padding:14px;border-radius:9px;font-weight:700">Xem Vé Của Tôi →</a>
+  </div>
+</div>
+
 <script>
+function finishPayment() {
+  const modal = document.getElementById('successModal');
+  modal.style.display = 'flex';
+  // Tạo hiệu ứng pháo hoa đơn giản hoặc delay
+}
+
 function changeQty(btn,delta){
+...
   const numEl=btn.parentElement.querySelector('.qty-num');
   let v=parseInt(numEl.textContent)+delta;
   if(v<0)v=0;
@@ -165,7 +186,7 @@ let secs=9*60+45;
 const timerEl=document.getElementById('timer');
 setInterval(()=>{if(secs>0)secs--;const m=Math.floor(secs/60);const s=secs%60;timerEl.textContent=`0${m}:${s.toString().padStart(2,'0')}`;},1000);
 </script>
-</body>
+<footer th:replace="~{fragments/layout :: user-footer}"></footer></body>
 </html>
 
 

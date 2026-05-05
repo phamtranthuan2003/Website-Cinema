@@ -1,9 +1,88 @@
-<div xmlns:th="http://www.thymeleaf.org">
-  <div class="section-title" style="margin-bottom:18px">Lịch chiếu & <span>Chọn ghế</span></div>
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đặt Vé Phim – ThuanCinema</title>
+<link rel='icon' type='image/png' href='/favicon.png'>
+<link rel="stylesheet" href="/css/cinema.css">
+<style>
+.movie-selector{display:flex;gap:15px;overflow-x:auto;padding-bottom:10px;margin-bottom:30px;scrollbar-width:none}
+.movie-selector::-webkit-scrollbar{display:none}
+.movie-item{flex:0 0 120px;text-align:center;cursor:pointer;transition:.2s;opacity:.6}
+.movie-item:hover,.movie-item.active{opacity:1;transform:translateY(-5px)}
+.movie-poster-sm{width:120px;height:170px;background:var(--s2);border:2px solid transparent;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:50px;margin-bottom:8px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.movie-item.active .movie-poster-sm{border-color:var(--gold);box-shadow:0 0 20px rgba(232,185,79,.3)}
+.movie-item .m-title{font-size:12px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: user-header}"></nav>
+<div th:replace="~{fragments/layout :: user-tabs(activeTab='booking')}"></div>
 
-  <!-- Showtime Section -->
-  <div th:replace="booking/showtime"></div>
+<div class="main">
+  <div class="section-title" style="margin-bottom:24px">Tiến trình <span>Đặt vé</span></div>
+  
+  <!-- Step indicator -->
+  <div style="background:var(--s1);border:1px solid var(--bdr);border-radius:12px;padding:20px;margin-bottom:30px">
+    <div style="display:flex;align-items:center;justify-content:center;gap:15px">
+       <div id="step1-node" style="display:flex;align-items:center;gap:8px;color:var(--gold)"><div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">1</div><span>Chọn Phim & Ghế</span></div>
+       <div style="width:50px;height:1px;background:var(--bdr)"></div>
+       <div id="step2-node" style="display:flex;align-items:center;gap:8px;color:var(--txt3)"><div style="width:24px;height:24px;border-radius:50%;background:var(--s3);color:var(--txt3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">2</div><span>Xác Nhận</span></div>
+       <div style="width:50px;height:1px;background:var(--bdr)"></div>
+       <div id="step3-node" style="display:flex;align-items:center;gap:8px;color:var(--txt3)"><div style="width:24px;height:24px;border-radius:50%;background:var(--s3);color:var(--txt3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">3</div><span>Thanh Toán</span></div>
+    </div>
+  </div>
 
-  <!-- Seat Section -->
-  <div th:replace="booking/seat-selection"></div>
+  <!-- MOVIE SELECTOR -->
+  <div class="movie-selector">
+    <div class="movie-item active" onclick="selectMovie(this)">
+      <div class="movie-poster-sm">🦸</div>
+      <div class="m-title">Avengers: Secret Wars</div>
+    </div>
+    <div class="movie-item" onclick="selectMovie(this)">
+      <div class="movie-poster-sm">🕷</div>
+      <div class="m-title">Spider-Man: Beyond</div>
+    </div>
+    <div class="movie-item" onclick="selectMovie(this)">
+      <div class="movie-poster-sm">🌌</div>
+      <div class="m-title">Dune: Part Three</div>
+    </div>
+    <div class="movie-item" onclick="selectMovie(this)">
+      <div class="movie-poster-sm">🐉</div>
+      <div class="m-title">How To Train Your Dragon</div>
+    </div>
+    <div class="movie-item" onclick="selectMovie(this)">
+      <div class="movie-poster-sm">👻</div>
+      <div class="m-title">Ghostbusters</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 350px;gap:30px">
+    <div>
+      <!-- Showtime Section -->
+      <div th:replace="~{booking/showtime}"></div>
+      <div style="height:30px"></div>
+      <!-- Seat Section -->
+      <div th:replace="~{booking/seat-selection}"></div>
+    </div>
+    
+    <div>
+      <div th:replace="~{booking/booking-summary}"></div>
+    </div>
+  </div>
 </div>
+
+<footer th:replace="~{fragments/layout :: user-footer}"></footer>
+
+<script>
+function selectMovie(el) {
+  document.querySelectorAll('.movie-item').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function confirmBooking() {
+  window.location.href = '/booking/confirm';
+}
+</script>
+</body>
+</html>

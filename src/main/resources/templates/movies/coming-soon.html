@@ -32,14 +32,7 @@
 </head>
 <body>
 <nav th:replace="~{fragments/layout :: user-header}"></nav>
-<div class="tab-bar">
-  <div class="tab-inner">
-    <a href="/movies/now-showing" class="tab">🎬 Đang Chiếu</a>
-    <a href="/movies/coming-soon" class="tab active">⏰ Sắp Chiếu</a>
-    <a href="/movies/early-screening" class="tab">⚡ Xuất Chiếu Sớm</a>
-    <a href="/schedule" class="tab">📅 Lịch Chiếu</a>
-  </div>
-</div>
+<div th:replace="~{fragments/layout :: user-tabs(activeTab='soon')}"></div>
 <div class="page-header">
   <div class="page-header-inner">
     <div class="breadcrumb"><a href="/">Trang Chủ</a> › Sắp Chiếu</div>

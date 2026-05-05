@@ -24,6 +24,17 @@
       </div>
     </nav>
 
+    <!-- Tab Bar của User -->
+    <div th:fragment="user-tabs(activeTab)" class="tab-bar">
+      <div class="tab-inner">
+        <a href="/movies/now-showing" th:classappend="${activeTab == 'now' ? 'active' : ''}" class="tab"><span class="dot dot-red"></span>Đang chiếu</a>
+        <a href="/movies/coming-soon" th:classappend="${activeTab == 'soon' ? 'active' : ''}" class="tab"><span class="dot dot-blue"></span>Sắp chiếu</a>
+        <a href="/movies/early-screening" th:classappend="${activeTab == 'early' ? 'active' : ''}" class="tab"><span class="dot dot-gold"></span>Xuất chiếu sớm</a>
+        <a href="/schedule" th:classappend="${activeTab == 'schedule' ? 'active' : ''}" class="tab">📅 Lịch Chiếu</a>
+        <a href="/booking" th:classappend="${activeTab == 'booking' ? 'active' : ''}" class="tab">🎟 Đặt Vé</a>
+      </div>
+    </div>
+
     <!-- Footer của User -->
     <footer th:fragment="user-footer" class="footer">
       <div class="footer-inner">

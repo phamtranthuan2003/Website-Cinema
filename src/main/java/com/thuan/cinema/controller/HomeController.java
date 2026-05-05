@@ -55,6 +55,11 @@ public class HomeController {
     }
 
     // --- BOOKING ---
+    @GetMapping("/booking")
+    public String bookingPage(Model model) {
+        return "booking/booking-page";
+    }
+
     @GetMapping("/booking/seat-selection")
     public String seatSelection(Model model) {
         return "booking/seat-selection";
