@@ -16,22 +16,18 @@
 </style>
 </head>
 <body>
-<nav th:replace="~{fragments/layout :: user-header}"></nav>
+<div th:replace="~{fragments/layout :: user-header}"></div>
 <div th:replace="~{fragments/layout :: user-tabs(activeTab='booking')}"></div>
 
-<div class="main">
-  <div class="section-title" style="margin-bottom:24px">Tiến trình <span>Đặt vé</span></div>
-  
-  <!-- Step indicator -->
-  <div style="background:var(--s1);border:1px solid var(--bdr);border-radius:12px;padding:20px;margin-bottom:30px">
-    <div style="display:flex;align-items:center;justify-content:center;gap:15px">
-       <div id="step1-node" style="display:flex;align-items:center;gap:8px;color:var(--gold)"><div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">1</div><span>Chọn Phim & Ghế</span></div>
-       <div style="width:50px;height:1px;background:var(--bdr)"></div>
-       <div id="step2-node" style="display:flex;align-items:center;gap:8px;color:var(--txt3)"><div style="width:24px;height:24px;border-radius:50%;background:var(--s3);color:var(--txt3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">2</div><span>Xác Nhận</span></div>
-       <div style="width:50px;height:1px;background:var(--bdr)"></div>
-       <div id="step3-node" style="display:flex;align-items:center;gap:8px;color:var(--txt3)"><div style="width:24px;height:24px;border-radius:50%;background:var(--s3);color:var(--txt3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">3</div><span>Thanh Toán</span></div>
-    </div>
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb"><a href="/">Trang Chủ</a> › Đặt Vé</div>
+    <h1>Tiến Trình <span>Đặt Vé</span></h1>
+    <p style="color:var(--txt2);font-size:14px;margin-top:6px">Chọn phim, chọn ghế và xác nhận thanh toán trực tuyến</p>
   </div>
+</div>
+
+<div class="main">
 
   <!-- MOVIE SELECTOR -->
   <div class="movie-selector">
@@ -64,10 +60,6 @@
       <div style="height:30px"></div>
       <!-- Seat Section -->
       <div th:replace="~{booking/seat-selection}"></div>
-    </div>
-    
-    <div>
-      <div th:replace="~{booking/booking-summary}"></div>
     </div>
   </div>
 </div>
