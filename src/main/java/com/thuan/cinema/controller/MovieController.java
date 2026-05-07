@@ -27,7 +27,7 @@ import lombok.RequiredArgsConstructor;
  * Movie Controller
  */
 @RestController
-@RequestMapping("/movies")
+@RequestMapping("/api/movies")
 @RequiredArgsConstructor
 @Tag(name = "Movies", description = "Movie Management APIs")
 public class MovieController {
